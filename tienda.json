@@ -1,0 +1,30 @@
+{
+  "nombre": "Bulevar Tienda",
+  "slogan": "Tu rincón de moda, joyería y artesanías",
+  "descripcion": "Somos una tienda multidepartamental con artículos de moda, joyería artesanal, decoración del hogar y alimentos selectos. Encontrarás piezas únicas y productos de calidad a precios justos.",
+  "banner": "img/banner.jpg",
+  "logo": "img/logo.png",
+  "color_acento": "#c94f18",
+  "horario": [
+    { "dia": "Lunes – Viernes", "horas": "9:00 AM – 7:00 PM" },
+    { "dia": "Sábado",          "horas": "9:00 AM – 6:00 PM" },
+    { "dia": "Domingo",         "horas": "10:00 AM – 3:00 PM" }
+  ],
+  "contacto": [
+    { "ico": "📞", "label": "Teléfono",  "val": "+52 81 1234 5678",  "href": "tel:+5281123456789" },
+    { "ico": "📱", "label": "WhatsApp",  "val": "+52 81 1234 5678",  "href": "https://wa.me/5281123456789" },
+    { "ico": "📧", "label": "Correo",    "val": "bulevar@tienda.mx", "href": "mailto:bulevar@tienda.mx" },
+    { "ico": "📍", "label": "Dirección", "val": "Blvd. Constitución 1500, Col. Centro, Monterrey, N.L., México", "href": "https://maps.google.com/?q=Blvd.+Constitución+1500,+Monterrey,+Nuevo+León,+México" }
+  ],
+  "redes": [
+    { "ico": "📘", "label": "Facebook",  "href": "https://facebook.com/bulevartienda" },
+    { "ico": "📸", "label": "Instagram", "href": "https://instagram.com/bulevartienda" },
+    { "ico": "🎵", "label": "TikTok",    "href": "https://tiktok.com/@bulevartienda" }
+  ],
+  "mapa": {
+    "query": "Blvd. Constitución 1500, Monterrey, Nuevo León, México",
+    "lat": 25.6866,
+    "lng": -100.3161,
+    "zoom": 16
+  }
+}

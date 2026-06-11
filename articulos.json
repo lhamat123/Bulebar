@@ -1,0 +1,122 @@
+{
+  "_instrucciones": "Edita este archivo para actualizar el catálogo. 'exclusivo':true aparece en sección especial. 'top':true aparece en más vendidos. 'img' es ruta relativa desde la raíz del sitio (ej: img/productos/blusa.jpg) o URL externa.",
+  "articulos": [
+    {
+      "id": 101,
+      "nombre": "Blusa manga corta",
+      "cat": "Ropa",
+      "dpto": "Moda",
+      "precio": 180,
+      "disponible": true,
+      "exclusivo": false,
+      "top": true,
+      "top_unidades": 48,
+      "img": "img/productos/blusa-manga-corta.jpg",
+      "descripcion": "Blusa de algodón suave, disponible en varios colores."
+    },
+    {
+      "id": 102,
+      "nombre": "Playera lisa",
+      "cat": "Ropa",
+      "dpto": "Moda",
+      "precio": 120,
+      "disponible": true,
+      "exclusivo": false,
+      "top": true,
+      "top_unidades": 35,
+      "img": "img/productos/playera-lisa.jpg",
+      "descripcion": "Playera unisex de tela jersey, corte recto."
+    },
+    {
+      "id": 103,
+      "nombre": "Falda floral",
+      "cat": "Ropa",
+      "dpto": "Moda",
+      "precio": 210,
+      "disponible": true,
+      "exclusivo": true,
+      "top": false,
+      "top_unidades": 0,
+      "img": "img/productos/falda-floral.jpg",
+      "descripcion": "Falda midi con estampado floral, diseño exclusivo de temporada."
+    },
+    {
+      "id": 201,
+      "nombre": "Aretes plata",
+      "cat": "Joyería",
+      "dpto": "Joyería",
+      "precio": 85,
+      "disponible": true,
+      "exclusivo": true,
+      "top": true,
+      "top_unidades": 62,
+      "img": "img/productos/aretes-plata.jpg",
+      "descripcion": "Aretes de plata 925 con diseño artesanal."
+    },
+    {
+      "id": 202,
+      "nombre": "Collar cadena",
+      "cat": "Joyería",
+      "dpto": "Joyería",
+      "precio": 140,
+      "disponible": true,
+      "exclusivo": false,
+      "top": true,
+      "top_unidades": 29,
+      "img": "img/productos/collar-cadena.jpg",
+      "descripcion": "Collar de cadena dorada, largo 45 cm."
+    },
+    {
+      "id": 301,
+      "nombre": "Figura cerámica",
+      "cat": "Artesanías",
+      "dpto": "Artesanías",
+      "precio": 200,
+      "disponible": true,
+      "exclusivo": true,
+      "top": false,
+      "top_unidades": 0,
+      "img": "img/productos/figura-ceramica.jpg",
+      "descripcion": "Figura hecha a mano por artesanos locales, pieza única."
+    },
+    {
+      "id": 302,
+      "nombre": "Llavero bordado",
+      "cat": "Artesanías",
+      "dpto": "Artesanías",
+      "precio": 45,
+      "disponible": true,
+      "exclusivo": false,
+      "top": true,
+      "top_unidades": 80,
+      "img": "img/productos/llavero-bordado.jpg",
+      "descripcion": "Llavero bordado a mano con motivos tradicionales."
+    },
+    {
+      "id": 401,
+      "nombre": "Miel 500g",
+      "cat": "Alimentos",
+      "dpto": "Alimentos",
+      "precio": 120,
+      "disponible": true,
+      "exclusivo": false,
+      "top": true,
+      "top_unidades": 41,
+      "img": "img/productos/miel.jpg",
+      "descripcion": "Miel pura de abeja, cosecha local sin procesar."
+    },
+    {
+      "id": 403,
+      "nombre": "Café molido 250g",
+      "cat": "Alimentos",
+      "dpto": "Alimentos",
+      "precio": 150,
+      "disponible": true,
+      "exclusivo": true,
+      "top": false,
+      "top_unidades": 0,
+      "img": "img/productos/cafe-molido.jpg",
+      "descripcion": "Café de altura, tostado y molido artesanalmente."
+    }
+  ]
+}

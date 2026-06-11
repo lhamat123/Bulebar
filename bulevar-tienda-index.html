@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Página de bienvenida — BulevarPOS">
+<meta property="og:type" content="website">
+<meta id="og-title"       property="og:title"       content="Bulevar Tienda">
+<meta id="og-description" property="og:description" content="">
+<meta id="og-image"       property="og:image"       content="">
+<title id="page-title">Bulevar Tienda</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Azeret+Mono:wght@300;400;500&family=Instrument+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ── RESET ── */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{max-width:100%;overflow-x:hidden}
+body{font-family:'Instrument Sans',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+img{max-width:100%}
+a{color:inherit;text-decoration:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ── VARIABLES DE TEMA ── */
+:root{
+  --bg:#f4f1eb; --bg2:#ebe7df; --ink:#18160f; --ink2:#2a2820;
+  --muted:#8a8478; --faint:#c4bfb5; --card:#fff;
+  --border:#ddd8ce; --border2:#b8b2a8;
+  --accent:#c94f18; --accent2:#a83d0e;
+  --green:#1e7a4a; --green-bg:#e4f5ec; --green-lt:#5db87a;
+  --red:#c0392b;   --red-bg:#fcecea;
+  --yellow:#b8900c;--yellow-bg:#fdf4d4;
+  --r:11px; --r2:6px;
+  --sh:0 1px 8px rgba(20,16,8,.07);
+  --sh2:0 4px 20px rgba(20,16,8,.12);
+  --top-bg:#2a2820; --top-c:#f4f1eb;
+}
+
+/* ── TOP BAR ── */
+.top{
+  background:var(--top-bg);color:var(--top-c);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 28px;height:60px;position:sticky;top:0;z-index:200;
+  box-shadow:0 2px 16px rgba(0,0,0,.25)
+}
+.top-logo{display:flex;align-items:center;gap:12px}
+.top-logo img{height:40px;width:40px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.2)}
+.logo-txt{font-family:'Syne',sans-serif;font-size:17px;font-weight:800;letter-spacing:-.02em}
+.logo-txt em{color:#e8893a;font-style:normal}
+.top-redes{display:flex;gap:6px}
+.top-red{display:flex;align-items:center;gap:4px;padding:5px 10px;border-radius:var(--r2);border:1px solid rgba(255,255,255,.15);font-size:11px;color:rgba(255,255,255,.75);transition:all .15s;background:rgba(255,255,255,.05)}
+.top-red:hover{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)}
+
+/* ── HERO BANNER ── */
+.hero{
+  position:relative;width:100%;height:320px;overflow:hidden;
+  background:var(--bg2);display:flex;align-items:center;justify-content:center
+}
+.hero img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to bottom, rgba(20,16,8,.15) 0%, rgba(20,16,8,.65) 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+  padding:32px 28px;text-align:center
+}
+.hero-nombre{font-family:'Syne',sans-serif;font-size:36px;font-weight:800;color:#fff;letter-spacing:-.03em;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.hero-slogan{font-size:14px;color:rgba(255,255,255,.8);margin-top:6px;max-width:500px;line-height:1.5;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.hero-placeholder{display:flex;flex-direction:column;align-items:center;gap:10px;opacity:.3}
+.hero-placeholder span:first-child{font-size:64px}
+.hero-placeholder span:last-child{font-family:'Syne',sans-serif;font-weight:700;font-size:13px;color:var(--muted)}
+
+/* ── CONTENIDO ── */
+.contenido{max-width:960px;margin:0 auto;padding:28px 20px 80px}
+
+/* ── CARD genérica ── */
+.card{
+  background:var(--card);border:1.5px solid var(--border);
+  border-radius:var(--r);padding:20px 22px;box-shadow:var(--sh)
+}
+.card-titulo{
+  display:flex;align-items:center;gap:8px;margin-bottom:16px;
+  padding-bottom:10px;border-bottom:1px solid var(--border)
+}
+.card-titulo-ico{font-size:20px}
+.card-titulo-txt{
+  font-family:'Syne',sans-serif;font-weight:800;font-size:13px;
+  text-transform:uppercase;letter-spacing:.06em;color:var(--ink)
+}
+
+/* ── GRID 2 columnas ── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.g2{grid-template-columns:1fr}.hero{height:220px}.hero-nombre{font-size:26px}.top{padding:0 14px}.top-redes{display:none}}
+@media(max-width:480px){.contenido{padding:16px 14px 60px}}
+
+/* ── SECCIÓN título ── */
+.sec-titulo{
+  font-family:'Syne',sans-serif;font-size:11px;font-weight:700;
+  color:var(--muted);text-transform:uppercase;letter-spacing:.08em;
+  margin:28px 0 12px
+}
+
+/* ── HORARIO ── */
+.horario-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:9px 0;border-bottom:1px solid var(--border)
+}
+.horario-row:last-child{border-bottom:none}
+.horario-dia{font-size:13px;color:var(--ink)}
+.horario-hora{
+  font-family:'Azeret Mono',monospace;font-size:12px;
+  color:var(--accent);font-weight:600
+}
+
+/* ── CONTACTO ── */
+.contacto-row{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:9px 0;border-bottom:1px solid var(--border);
+  cursor:pointer;transition:background .12s;border-radius:6px;padding:8px 6px
+}
+.contacto-row:last-child{}
+.contacto-row:hover{background:var(--bg2)}
+.contacto-ico{font-size:20px;flex-shrink:0;margin-top:1px}
+.contacto-label{
+  font-size:10px;color:var(--muted);text-transform:uppercase;
+  letter-spacing:.06em;font-family:'Azeret Mono',monospace
+}
+.contacto-val{font-size:13px;color:var(--ink);font-weight:500;margin-top:2px}
+
+/* ── MAPA ── */
+.mapa-wrap{border-radius:var(--r);overflow:hidden;border:1.5px solid var(--border);margin-bottom:10px}
+.mapa-wrap iframe{display:block;width:100%;height:220px;border:0}
+.mapa-btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:10px;border-radius:var(--r2);border:1.5px solid var(--border2);
+  background:var(--bg2);font-size:12px;font-weight:600;color:var(--ink);
+  transition:all .15s;width:100%
+}
+.mapa-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ── GRID DE ARTÍCULOS ── */
+.arts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+@media(max-width:400px){.arts-grid{grid-template-columns:repeat(2,1fr);gap:10px}}
+
+/* ── ARTÍCULO CARD ── */
+.art-card{
+  background:var(--card);border:1.5px solid var(--border);
+  border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);
+  display:flex;flex-direction:column;transition:transform .17s,box-shadow .17s
+}
+.art-card:hover{transform:translateY(-2px);box-shadow:var(--sh2)}
+.art-img-wrap{
+  position:relative;width:100%;padding-top:75%;
+  background:var(--bg2);overflow:hidden
+}
+.art-img-wrap img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;transition:opacity .4s;opacity:0
+}
+.art-img-wrap img.loaded{opacity:1}
+.art-img-placeholder{
+  position:absolute;inset:0;display:flex;align-items:center;
+  justify-content:center;font-size:32px;opacity:.2
+}
+.art-badge{
+  position:absolute;top:6px;left:6px;
+  font-size:9px;padding:3px 8px;border-radius:20px;
+  font-weight:700;font-family:'Syne',sans-serif;
+  background:var(--accent);color:#fff;
+  box-shadow:0 1px 6px rgba(0,0,0,.25)
+}
+.art-body{padding:10px 12px;flex:1;display:flex;flex-direction:column;gap:3px}
+.art-nombre{
+  font-family:'Syne',sans-serif;font-weight:700;
+  font-size:13px;color:var(--ink);line-height:1.3
+}
+.art-cat{
+  font-size:10px;color:var(--muted);
+  font-family:'Azeret Mono',monospace
+}
+.art-precio{
+  margin-top:auto;padding-top:7px;
+  font-family:'Azeret Mono',monospace;font-size:14px;
+  font-weight:600;color:var(--accent)
+}
+.art-estado{
+  font-family:'Azeret Mono',monospace;font-size:10px;font-weight:600;margin-top:2px
+}
+.art-estado.ok{color:var(--green)}
+.art-estado.out{color:var(--red)}
+.art-desc{font-size:11px;color:var(--muted);line-height:1.4;margin-top:3px}
+
+/* ── REDES SOCIALES FOOTER ── */
+.footer{
+  background:var(--ink2);color:rgba(255,255,255,.6);
+  text-align:center;padding:28px 20px;font-size:12px;
+  font-family:'Azeret Mono',monospace
+}
+.footer-redes{display:flex;justify-content:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.footer-red{
+  display:flex;align-items:center;gap:6px;padding:8px 16px;
+  border-radius:var(--r2);border:1px solid rgba(255,255,255,.15);
+  color:rgba(255,255,255,.75);font-size:12px;transition:all .15s;
+  background:rgba(255,255,255,.05)
+}
+.footer-red:hover{background:rgba(255,255,255,.12);color:#fff}
+.footer-copy{margin-top:8px;opacity:.4;font-size:11px}
+
+/* ── DESCRIPCIÓN ── */
+.descripcion-txt{font-size:13px;color:var(--ink);line-height:1.7;margin:0}
+
+/* ── LOADING ── */
+#loading{
+  position:fixed;inset:0;background:var(--bg);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:14px;z-index:9999;transition:opacity .3s
+}
+#loading.hide{opacity:0;pointer-events:none}
+.loading-dot{
+  width:10px;height:10px;border-radius:50%;background:var(--accent);
+  display:inline-block;animation:ldot .8s infinite alternate
+}
+.loading-dot:nth-child(2){animation-delay:.2s}
+.loading-dot:nth-child(3){animation-delay:.4s}
+@keyframes ldot{from{opacity:.2;transform:translateY(0)}to{opacity:1;transform:translateY(-6px)}}
+.loading-txt{font-family:'Syne',sans-serif;font-size:13px;color:var(--muted);font-weight:600}
+
+/* ── EMPTY STATE ── */
+.empty{text-align:center;padding:40px 20px;color:var(--faint)}
+.empty-ico{font-size:36px;opacity:.3;margin-bottom:10px}
+.empty-txt{font-size:13px}
+
+/* ── TOAST ── */
+.toast{
+  position:fixed;bottom:20px;right:20px;z-index:9000;
+  background:var(--ink2);color:#f4f1eb;border-radius:var(--r);
+  padding:11px 18px;font-size:13px;font-family:'Syne',sans-serif;font-weight:600;
+  transform:translateY(60px);opacity:0;transition:all .25s;pointer-events:none;
+  box-shadow:var(--sh2)
+}
+.toast.on{transform:translateY(0);opacity:1}
+</style>
+</head>
+<body>
+
+<!-- LOADING -->
+<div id="loading">
+  <div style="display:flex;gap:6px">
+    <span class="loading-dot"></span>
+    <span class="loading-dot"></span>
+    <span class="loading-dot"></span>
+  </div>
+  <div class="loading-txt">Cargando tienda…</div>
+</div>
+
+<!-- TOP BAR -->
+<header class="top" id="topbar">
+  <div class="top-logo">
+    <img id="top-logo-img" src="" alt="Logo" style="display:none">
+    <div class="logo-txt">Bulevar <em>Tienda</em></div>
+  </div>
+  <div class="top-redes" id="top-redes"></div>
+</header>
+
+<!-- HERO BANNER -->
+<div class="hero" id="hero">
+  <div class="hero-placeholder" id="hero-placeholder">
+    <span>🏪</span>
+    <span>Cargando banner…</span>
+  </div>
+  <div class="hero-overlay" id="hero-overlay" style="display:none">
+    <div class="hero-nombre" id="hero-nombre"></div>
+    <div class="hero-slogan" id="hero-slogan"></div>
+  </div>
+</div>
+
+<!-- CONTENIDO PRINCIPAL -->
+<main class="contenido" id="contenido" style="display:none">
+
+  <!-- SOBRE NOSOTROS + HORARIO -->
+  <div class="g2" style="margin-top:4px">
+
+    <div class="card">
+      <div class="card-titulo">
+        <span class="card-titulo-ico">📖</span>
+        <span class="card-titulo-txt">Sobre nosotros</span>
+      </div>
+      <p class="descripcion-txt" id="descripcion-txt"></p>
+    </div>
+
+    <div class="card">
+      <div class="card-titulo">
+        <span class="card-titulo-ico">🕐</span>
+        <span class="card-titulo-txt">Horario de atención</span>
+      </div>
+      <div id="horario-list"></div>
+      <div style="padding-top:8px;font-size:10px;color:var(--faint);text-align:right;font-family:'Azeret Mono',monospace">Horario local · sujeto a cambios</div>
+    </div>
+
+  </div>
+
+  <!-- CONTACTO + MAPA -->
+  <div class="g2" style="margin-top:16px">
+
+    <div class="card">
+      <div class="card-titulo">
+        <span class="card-titulo-ico">📬</span>
+        <span class="card-titulo-txt">Contacto &amp; dirección</span>
+      </div>
+      <div id="contacto-list"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-titulo">
+        <span class="card-titulo-ico">🗺</span>
+        <span class="card-titulo-txt">Ubicación en el mapa</span>
+      </div>
+      <div class="mapa-wrap">
+        <iframe id="mapa-iframe" src="" title="Mapa" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <a id="mapa-link" href="#" target="_blank" rel="noopener" class="mapa-btn">
+        📍 Abrir en Google Maps
+      </a>
+    </div>
+
+  </div>
+
+  <!-- MÁS VENDIDOS -->
+  <div class="sec-titulo">🔥 Artículos más vendidos</div>
+  <div class="arts-grid" id="top-grid">
+    <div class="empty"><div class="empty-ico">📦</div><div class="empty-txt">Sin datos de ventas aún</div></div>
+  </div>
+
+  <!-- EXCLUSIVOS -->
+  <div class="sec-titulo">✨ Artículos exclusivos</div>
+  <div class="arts-grid" id="excl-grid">
+    <div class="empty"><div class="empty-ico">🏷</div><div class="empty-txt">Sin artículos exclusivos</div></div>
+  </div>
+
+  <!-- CATÁLOGO COMPLETO -->
+  <div class="sec-titulo" id="cat-titulo" style="display:none">🛍 Catálogo completo</div>
+  <div class="arts-grid" id="cat-grid" style="display:none"></div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer" id="pie" style="display:none">
+  <div class="footer-redes" id="footer-redes"></div>
+  <div class="footer-copy" id="footer-copy"></div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* ══════════════════════════════════════════════════════
+   BULEVAR TIENDA — Sitio estático para GitHub Pages
+   Lee: data/tienda.json  +  data/articulos.json
+   ══════════════════════════════════════════════════════ */
+
+const $ = id => document.getElementById(id);
+
+/* ── TOAST ── */
+let _toastT;
+function toast(msg){
+  const t=$('toast'); t.textContent=msg; t.classList.add('on');
+  clearTimeout(_toastT); _toastT=setTimeout(()=>t.classList.remove('on'),2800);
+}
+
+/* ── FETCH JSON ── */
+async function fetchJSON(url){
+  const r=await fetch(url+'?v='+Date.now());
+  if(!r.ok) throw new Error('No se pudo cargar '+url);
+  return r.json();
+}
+
+/* ── ESCAPE HTML ── */
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ── LAZY IMG ── */
+function lazyImg(img){
+  if(!img) return;
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(entries=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          const el=e.target;
+          const src=el.dataset.src;
+          if(src){ el.src=src; el.onload=()=>el.classList.add('loaded'); el.onerror=()=>el.style.display='none'; }
+          io.unobserve(el);
+        }
+      });
+    },{rootMargin:'120px'});
+    img.querySelectorAll('img[data-src]').forEach(el=>io.observe(el));
+  } else {
+    img.querySelectorAll('img[data-src]').forEach(el=>{
+      el.src=el.dataset.src;
+      el.onload=()=>el.classList.add('loaded');
+    });
+  }
+}
+
+/* ── RENDER ARTÍCULO CARD ── */
+function artCard(a, badge=''){
+  const imgHtml = a.img
+    ? `<img data-src="${esc(a.img)}" alt="${esc(a.nombre)}">`
+    : `<div class="art-img-placeholder">🏷</div>`;
+  const precio = a.precio ? `<div class="art-precio">$${Number(a.precio).toFixed(2)}</div>` : '';
+  const estado = a.disponible
+    ? `<div class="art-estado ok">✓ Disponible</div>`
+    : `<div class="art-estado out">✗ Agotado</div>`;
+  const desc = a.descripcion ? `<div class="art-desc">${esc(a.descripcion)}</div>` : '';
+  const badgeHtml = badge ? `<div class="art-badge">${badge}</div>` : '';
+  return `
+<div class="art-card">
+  <div class="art-img-wrap">${imgHtml}${badgeHtml}</div>
+  <div class="art-body">
+    <div class="art-nombre">${esc(a.nombre)}</div>
+    <div class="art-cat">${esc(a.cat)}</div>
+    ${desc}
+    ${precio}
+    ${estado}
+  </div>
+</div>`;
+}
+
+/* ── RENDER HORARIO ── */
+function renderHorario(horario){
+  $('horario-list').innerHTML = horario.map(h=>`
+    <div class="horario-row">
+      <span class="horario-dia">${esc(h.dia)}</span>
+      <span class="horario-hora">${esc(h.horas)}</span>
+    </div>`).join('');
+}
+
+/* ── RENDER CONTACTO ── */
+function renderContacto(contacto){
+  $('contacto-list').innerHTML = contacto.map(c=>`
+    <a class="contacto-row" href="${esc(c.href||'#')}" ${c.href?'target="_blank" rel="noopener"':''}>
+      <span class="contacto-ico">${c.ico}</span>
+      <div>
+        <div class="contacto-label">${esc(c.label)}</div>
+        <div class="contacto-val">${esc(c.val)}</div>
+      </div>
+    </a>`).join('');
+}
+
+/* ── RENDER REDES ── */
+function renderRedes(redes, containerId, cls){
+  const el=$(containerId); if(!el||!redes||!redes.length){ if(el) el.style.display='none'; return; }
+  el.innerHTML = redes.map(r=>`
+    <a class="${cls}" href="${esc(r.href)}" target="_blank" rel="noopener">
+      <span>${r.ico}</span><span>${esc(r.label)}</span>
+    </a>`).join('');
+}
+
+/* ── RENDER ARTÍCULOS ── */
+function renderArts(arts, containerId, badgeFn){
+  const el=$(containerId); if(!el) return;
+  if(!arts||!arts.length){
+    el.innerHTML=`<div class="empty" style="grid-column:1/-1"><div class="empty-ico">📦</div><div class="empty-txt">Sin artículos</div></div>`;
+    return;
+  }
+  el.innerHTML = arts.map(a=>artCard(a, badgeFn?badgeFn(a):'')).join('');
+  lazyImg(el);
+}
+
+/* ── APLICAR COLOR DE ACENTO PERSONALIZADO ── */
+function aplicarColor(hex){
+  if(!hex||!/^#[0-9a-f]{3,6}$/i.test(hex)) return;
+  document.documentElement.style.setProperty('--accent', hex);
+  // Calcular versión más oscura para --accent2
+  const darker = hex.replace(/^#/,'').match(/.{2}/g)
+    .map(c=>Math.max(0,parseInt(c,16)-30).toString(16).padStart(2,'0'));
+  document.documentElement.style.setProperty('--accent2','#'+darker.join(''));
+}
+
+/* ── INIT PRINCIPAL ── */
+async function init(){
+  try{
+    // cargar los dos JSON en paralelo
+    const [tienda, catData] = await Promise.all([
+      fetchJSON('data/tienda.json'),
+      fetchJSON('data/articulos.json')
+    ]);
+
+    const arts = catData.articulos || [];
+
+    /* ── Color de acento ── */
+    if(tienda.color_acento) aplicarColor(tienda.color_acento);
+
+    /* ── Meta tags ── */
+    document.title = tienda.nombre || 'Tienda';
+    $('page-title').textContent = tienda.nombre;
+    $('og-title').content = tienda.nombre;
+    $('og-description').content = tienda.descripcion || '';
+
+    /* ── TOP BAR ── */
+    const logoEl=$('top-logo-img');
+    if(tienda.logo){ logoEl.src=tienda.logo; logoEl.style.display=''; logoEl.onerror=()=>logoEl.style.display='none'; }
+    document.querySelector('.logo-txt').innerHTML = tienda.nombre
+      ? tienda.nombre.replace(/(\s+)(\S+)$/, (_,sp,ult)=>`${sp}<em>${ult}</em>`) : 'Bulevar <em>Tienda</em>';
+    renderRedes(tienda.redes, 'top-redes', 'top-red');
+
+    /* ── HERO ── */
+    if(tienda.banner){
+      const img=new Image();
+      img.onload=()=>{
+        const heroEl=$('hero');
+        heroEl.innerHTML='';
+        const imgEl=document.createElement('img');
+        imgEl.src=tienda.banner; imgEl.alt='Banner'; imgEl.style.cssText='width:100%;height:100%;object-fit:cover;display:block';
+        heroEl.appendChild(imgEl);
+        const ov=document.createElement('div'); ov.className='hero-overlay';
+        ov.innerHTML=`<div class="hero-nombre">${esc(tienda.nombre)}</div><div class="hero-slogan">${esc(tienda.slogan||'')}</div>`;
+        heroEl.appendChild(ov);
+        $('og-image').content=tienda.banner;
+      };
+      img.onerror=()=>renderHeroFallback(tienda);
+      img.src=tienda.banner;
+    } else {
+      renderHeroFallback(tienda);
+    }
+
+    /* ── DESCRIPCIÓN ── */
+    $('descripcion-txt').textContent = tienda.descripcion || '';
+
+    /* ── HORARIO ── */
+    if(tienda.horario) renderHorario(tienda.horario);
+
+    /* ── CONTACTO ── */
+    if(tienda.contacto) renderContacto(tienda.contacto);
+
+    /* ── MAPA ── */
+    if(tienda.mapa){
+      const q = encodeURIComponent(tienda.mapa.query);
+      const z = tienda.mapa.zoom||16;
+      $('mapa-iframe').src=`https://maps.google.com/maps?q=${q}&z=${z}&output=embed`;
+      $('mapa-link').href=`https://maps.google.com/?q=${q}`;
+    }
+
+    /* ── ARTÍCULOS MÁS VENDIDOS ── */
+    const top = arts.filter(a=>a.top).sort((a,b)=>(b.top_unidades||0)-(a.top_unidades||0)).slice(0,6);
+    renderArts(top, 'top-grid', a=>a.top_unidades?`⭐ ${a.top_unidades} vendidos`:'');
+
+    /* ── EXCLUSIVOS ── */
+    const excl = arts.filter(a=>a.exclusivo);
+    renderArts(excl, 'excl-grid', ()=>'✨ Exclusivo');
+
+    /* ── CATÁLOGO COMPLETO (si hay más artículos) ── */
+    const resto = arts.filter(a=>!a.top && !a.exclusivo);
+    if(resto.length){
+      $('cat-titulo').style.display='';
+      $('cat-grid').style.display='';
+      renderArts(resto, 'cat-grid');
+    }
+
+    /* ── FOOTER ── */
+    renderRedes(tienda.redes, 'footer-redes', 'footer-red');
+    $('footer-copy').textContent = `© ${new Date().getFullYear()} ${tienda.nombre} · Todos los derechos reservados`;
+    $('pie').style.display='';
+
+    /* ── MOSTRAR TODO ── */
+    $('contenido').style.display='';
+
+    /* ── OCULTAR LOADING ── */
+    const ld=$('loading'); ld.classList.add('hide');
+    setTimeout(()=>ld.remove(),400);
+
+  }catch(err){
+    console.error(err);
+    $('loading').innerHTML=`
+      <div style="text-align:center;color:#c0392b;font-family:'Syne',sans-serif">
+        <div style="font-size:36px;margin-bottom:10px">⚠️</div>
+        <div style="font-weight:800;font-size:15px;margin-bottom:6px">No se pudieron cargar los datos</div>
+        <div style="font-size:12px;opacity:.7">${esc(err.message)}</div>
+        <div style="font-size:11px;margin-top:10px;opacity:.5">Verifica que data/tienda.json y data/articulos.json existan</div>
+      </div>`;
+  }
+}
+
+function renderHeroFallback(tienda){
+  const placeholder=$('hero-placeholder');
+  if(placeholder){ placeholder.style.opacity='1'; placeholder.querySelector('span:last-child').textContent=tienda.nombre||'Bulevar Tienda'; }
+  const ov=$('hero-overlay');
+  if(ov){
+    $('hero-nombre').textContent=tienda.nombre||'';
+    $('hero-slogan').textContent=tienda.slogan||'';
+    ov.style.display='';
+  }
+}
+
+init();
+</script>
+</body>
+</html>
